@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Subbu's Surprise 💖</title>
+
+<style>
+
+*{
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+}
+
+body{
+  margin:0;
+  height:100vh;
+  background:linear-gradient(135deg,#ff4e8a,#ff85b3,#ffb6d5);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+/* Floating hearts */
+.heart{
+  position:absolute;
+  color:white;
+  font-size:20px;
+  animation:float 6s linear infinite;
+  opacity:0.6;
+}
+
+@keyframes float{
+  0%{transform:translateY(100vh);opacity:0;}
+  100%{transform:translateY(-10vh);opacity:1;}
+}
+
+/* Main Box */
+.container{
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(12px);
+  padding:35px;
+  width:90%;
+  max-width:350px;
+  border-radius:25px;
+  text-align:center;
+  box-shadow:0 15px 40px rgba(0,0,0,0.3);
+  animation:pop 0.8s ease;
+}
+
+@keyframes pop{
+  from{transform:scale(0.8);opacity:0;}
+  to{transform:scale(1);opacity:1;}
+}
+
+h2{
+  margin-bottom:20px;
+}
+
+/* Inputs */
+input{
+  width:90%;
+  padding:12px;
+  border:none;
+  border-radius:25px;
+  outline:none;
+  font-size:16px;
+}
+mark{
+  background-color: hotpink;   /* Change this color */
+  color: white;               /* Text color */
+  padding: 3px 6px;
+  border-radius: 5px;
+}
+/* Buttons */
+.btn{
+  padding:12px 25px;
+  margin:10px;
+  border:none;
+  border-radius:25px;
+  background:#ff2f6d;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.btn:hover{
+  transform:scale(1.1);
+  background:#ff004f;
+}
+
+#noBtn{
+  position:relative;
+}
+
+/* Hidden */
+.hide{
+  display:none;
+}
+
+.final{
+  animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+  from{box-shadow:0 0 15px pink;}
+  to{box-shadow:0 0 40px hotpink;}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Hearts -->
+<script>
+for(let i=0;i<30;i++){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDelay=Math.random()*5+"s";
+  h.style.fontSize=(15+Math.random()*25)+"px";
+  document.body.appendChild(h);
+}
+</script>
+
+
+<!-- PASSWORD -->
+<div class="container" id="passBox">
+
+  <h2>🔐 Secret Code</h2>
+
+  <input type="password" id="pass" placeholder="Enter password">
+
+  <br><br>
+
+  <button class="btn" onclick="checkPass()">Unlock 💝</button>
+
+</div>
+
+
+<!-- YES NO -->
+<div class="container hide" id="loveBox">
+
+  <h2>Will You Be My <mark style="color:red;">Loverrrr? </mark>💕</h2>
+
+  <button class="btn" onclick="yes()">YES ❤️</button>
+
+  <button class="btn" id="noBtn" onmouseover="moveNo()">NO 💔</button>
+
+</div>
+
+
+<!-- FINAL -->
+<div class="container hide final" id="finalBox">
+
+  <h2>🎉 Yayyy 💖</h2>
+
+  <p>You are very special to me vere option ledhu ❤️</p>
+
+  <h3>LOVES UU PANDUUU LALLUUUU 💕</h3>
+
+</div>
+
+
+<script>
+
+/* Change Password Here */
+let correctPass="lallusubbupandu";
+
+function checkPass(){
+
+  let p=document.getElementById("pass").value;
+
+  if(p===correctPass){
+
+    passBox.classList.add("hide");
+    loveBox.classList.remove("hide");
+
+  }else{
+
+    alert("Burra undhi ga vadu eppudu nidra ne kadu try karo yaar😜");
+
+  }
+}
+
+function moveNo(){
+
+  let x=(Math.random()*200)-100;
+  let y=(Math.random()*200)-100;
+
+  noBtn.style.transform=
+    `translate(${x}px,${y}px)`;
+}
+
+function yes(){
+
+  loveBox.classList.add("hide");
+  finalBox.classList.remove("hide");
+
+}
+
+</script>
+
+</body>
+</html>
